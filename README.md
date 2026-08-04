@@ -216,7 +216,7 @@ $$
 والدمج بـ gate متعلم لكل مسار:
 
 $$
-o_t = \sum_{c \in \{\text{cmp},\, \text{slc},\, \text{win}\}} g_t^c \cdot o_t^c, \qquad g_t^c = \sigma(\text{MLP}_c(x_t))
+o_t = \sum_{c \in \{\text{cmp}, \text{slc}, \text{win}\}} g_t^c \cdot o_t^c, \qquad g_t^c = \sigma(\text{MLP}_c(x_t))
 $$
 
 **النقطتين المهمين في الورقة:**
@@ -229,10 +229,10 @@ $$
 نفس فكرة الـ MoE بس متطبقة على الـ attention، ومن غير أي parameters إضافية. الـ context بيتقسم blocks، وكل query بتختار أهم $k$ blocks بحساب affinity بسيط:
 
 $$
-s_i = \left\langle q_t,\; \text{mean\_pool}(K_{\text{block}_i}) \right\rangle
+s_i = \left\langle q_t,\; \bar{k}_i \right\rangle, \qquad \bar{k}_i = \frac{1}{|B_i|} \sum_{s \in B_i} k_s
 $$
 
-وبعدين top-k على الدرجات دي، مع إن الـ block الحالي دايما محسوب (زي الـ shared expert في الـ MoE). الجمال هنا في البساطة: مفيش شبكات إضافية، مجرد mean pooling وdot product، وممكن تبدل بين full وsparse في نفس الموديل أثناء التدريب.
+حيث $B_i$ هي مجموعة الـ tokens في الـ block رقم $i$. وبعدين top-k على الدرجات دي، مع إن الـ block الحالي دايما محسوب (زي الـ shared expert في الـ MoE). الجمال هنا في البساطة: مفيش شبكات إضافية، مجرد mean pooling وdot product، وممكن تبدل بين full وsparse في نفس الموديل أثناء التدريب.
 
 ### 3.4 DSA: DeepSeek Sparse Attention (DeepSeek V3.2)
 
